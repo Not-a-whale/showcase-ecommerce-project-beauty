@@ -1,0 +1,15 @@
+.spinner {
+  display: block;
+  animation: spin 0.9s linear infinite;
+  transform-origin: 50% 50%;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 2s;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

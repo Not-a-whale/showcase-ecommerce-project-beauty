@@ -1,0 +1,16 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block-start: 8px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spinner {
+  flex-shrink: 0;
+}

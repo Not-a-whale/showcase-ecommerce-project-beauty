@@ -1,0 +1,79 @@
+.media {
+  position: relative;
+  grid-area: media;
+  inline-size: 100%;
+  max-inline-size: 374px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--surface-muted);
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  @media (hover: none) {
+    cursor: pointer;
+  }
+}
+
+.mainFrame {
+  position: absolute;
+  inset: 0;
+}
+
+.mainImage {
+  object-fit: cover;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-muted);
+}
+
+.lens {
+  position: absolute;
+  inline-size: 180px;
+  block-size: 180px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  background-repeat: no-repeat;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  pointer-events: none;
+
+  @media (hover: none) {
+    display: none;
+  }
+}
+
+.thumbs {
+  grid-area: thumbs;
+  display: flex;
+  flex-wrap: wrap;
+  margin-block-start: 25px;
+}
+
+.thumb {
+  flex: 0 0 50%;
+  max-inline-size: 187px;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &[aria-selected='true'] {
+    border-color: var(--border);
+  }
+}
+
+.thumbImage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
