@@ -6,9 +6,15 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+interface BreadcrumbsProps {
+  items: BreadcrumbItem[];
+  variant?: 'default' | 'page';
+}
+
+export function Breadcrumbs({ items, variant = 'default' }: BreadcrumbsProps) {
+  const rootClass = variant === 'page' ? `${styles.root} ${styles.page}` : styles.root;
   return (
-    <nav aria-label="Breadcrumb" className={styles.root}>
+    <nav aria-label="Breadcrumb" className={rootClass}>
       <ol className={styles.list}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

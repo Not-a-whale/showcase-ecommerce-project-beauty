@@ -2,6 +2,10 @@ import type { ProductsQuery } from '../model/types';
 
 export const PRODUCTS_TAG = 'products';
 
+export function productTag(id: string): string {
+  return `product:${id}`;
+}
+
 export function buildProductsPath(query: ProductsQuery): string {
   const params = new URLSearchParams();
 
@@ -15,4 +19,8 @@ export function buildProductsPath(query: ProductsQuery): string {
 
   const qs = params.toString();
   return qs ? `/products?${qs}` : '/products';
+}
+
+export function buildRelatedPath(id: string, limit: number): string {
+  return `/products/${id}/related?limit=${limit}`;
 }

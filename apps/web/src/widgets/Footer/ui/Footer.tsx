@@ -33,7 +33,7 @@ export function Footer() {
   return (
     <footer className="bg-surface">
       <div className="px-[8.5%] pb-11 pt-9">
-        <div className="flex justify-between">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-10">
           <div>
             <h3 className={footerHeading}>Beauty store</h3>
             <p className="mb-6 font-sans text-foreground">
@@ -80,11 +80,11 @@ export function Footer() {
             <p className="mb-6 max-w-[220px] font-sans text-foreground">
               Sign up to our emails for VIP offers and new product news
             </p>
-            <form className="mt-[11px] flex">
+            <form className="mt-[11px] flex max-w-full">
               <input
                 type="email"
                 placeholder="Your email"
-                className="h-[42px] border border-border bg-background px-4 font-sans text-foreground outline-none placeholder:text-muted"
+                className="h-[42px] min-w-0 flex-1 border border-border bg-background px-4 font-sans text-foreground outline-none placeholder:text-muted"
               />
               <button
                 type="submit"
@@ -94,7 +94,7 @@ export function Footer() {
               </button>
             </form>
 
-            <ul className="mt-[38.5px] flex items-center">
+            <ul className="mt-[38.5px] flex flex-wrap items-center gap-y-2">
               {PAYMENT_ICONS.map((icon) => (
                 <li key={icon} className="mr-2">
                   <Image src={icon} alt="" width={38} height={24} />

@@ -69,7 +69,9 @@ const MENU: MenuNode[] = [
 const EASE = [0.22, 1, 0.36, 1] as const;
 const COMPACT_COLLAPSE_AT = 84;
 const COMPACT_EXPAND_AT = 56;
-const headerLayout = { layout: 'position' as const, transition: { duration: 0.35, ease: EASE } };
+const SCROLL_JUMP_PX = 160;
+const headerLayoutSmooth = { layout: 'position' as const, transition: { duration: 0.35, ease: EASE } };
+const headerLayoutInstant = { layout: 'position' as const, transition: { duration: 0 } };
 
 const megaMenu = {
   panel: {
@@ -204,17 +206,31 @@ export function Header() {
   const [menuPath, setMenuPath] = useState<number[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [instant, setInstant] = useState(false);
+  const compactRef = useRef(false);
+  const headerLayout = instant ? headerLayoutInstant : headerLayoutSmooth;
+
+  useEffect(() => {
+    if (!instant) return;
+    const id = requestAnimationFrame(() => setInstant(false));
+    return () => cancelAnimationFrame(id);
+  }, [instant]);
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1025px)');
     let raf = 0;
+    let lastY = window.scrollY;
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      setCompact((prev) => {
-        if (!desktop.matches) return false;
-        return prev ? y > COMPACT_EXPAND_AT : y > COMPACT_COLLAPSE_AT;
-      });
+      const jumped = Math.abs(y - lastY) > SCROLL_JUMP_PX;
+      lastY = y;
+      const prev = compactRef.current;
+      const next = !desktop.matches ? false : prev ? y > COMPACT_EXPAND_AT : y > COMPACT_COLLAPSE_AT;
+      if (next === prev) return;
+      compactRef.current = next;
+      if (jumped) setInstant(true);
+      setCompact(next);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -318,7 +334,7 @@ export function Header() {
 
   return (
     <header
-      className={compact ? `${styles.root} ${styles.compact}` : styles.root}
+      className={[styles.root, compact && styles.compact, instant && styles.instant].filter(Boolean).join(' ')}
       data-compact={compact || undefined}
       onMouseLeave={() => setShopOpen(false)}
     >

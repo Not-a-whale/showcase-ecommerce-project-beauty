@@ -10,9 +10,11 @@ export function useAddToCart() {
   const launch = useFlyToCartStore((s) => s.launch);
 
   return useCallback(
-    (product: Product, mediaEl: HTMLElement | null) => {
+    async (product: Product, mediaEl: HTMLElement | null) => {
       const img = mediaEl?.querySelector('img');
-      if (img && img.currentSrc) launch(img.currentSrc, img.getBoundingClientRect());
+      if (img && img.currentSrc) {
+        await launch(img.currentSrc, img.getBoundingClientRect());
+      }
       add(product.id);
     },
     [add, launch],

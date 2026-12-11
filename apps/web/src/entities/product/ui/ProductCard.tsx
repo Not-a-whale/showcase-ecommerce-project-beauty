@@ -1,19 +1,21 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '../model/types';
 import { formatPrice } from '@/shared/lib/format-price';
+import { DropsSpinner } from '@/shared/ui/icons/DropsSpinner';
 import styles from './ProductCard.module.scss';
 
 interface ProductCardProps {
   product: Product;
-  onAdd?: (product: Product, mediaEl: HTMLElement | null) => void;
+  onAdd?: (product: Product, mediaEl: HTMLElement | null) => void | Promise<void>;
 }
 
 export function ProductCard({ product, onAdd }: ProductCardProps) {
   const mediaRef = useRef<HTMLAnchorElement>(null);
+  const [adding, setAdding] = useState(false);
   const href = `/product/${product.id}`;
   const effectivePrice = product.effectivePrice ?? product.price;
   const isOnSale = effectivePrice < product.price;
@@ -54,9 +56,23 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
           type="button"
           className={styles.add}
           aria-label="Add to cart"
-          onClick={() => onAdd?.(product, mediaRef.current)}
+          aria-busy={adding}
+          disabled={adding}
+          onClick={async () => {
+            if (!onAdd) return;
+            setAdding(true);
+            try {
+              await onAdd(product, mediaRef.current);
+            } finally {
+              setAdding(false);
+            }
+          }}
         >
-          <Image src="/icons/plus.svg" alt="" width={10} height={10} />
+          {adding ? (
+            <DropsSpinner size={14} />
+          ) : (
+            <Image src="/icons/plus.svg" alt="" width={10} height={10} />
+          )}
         </button>
       </div>
 

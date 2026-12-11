@@ -17,6 +17,7 @@ import { Public, Roles } from '../common/decorators';
 import { RolesGuard } from '../common/guards';
 import { UserRole } from '@ecommerce/shared-types';
 import { ProductQueryDto } from './dto/product-query.dto';
+import { RelatedQueryDto } from './dto/related-query.dto';
 
 @Controller('products')
 export class ProductsController {
@@ -32,6 +33,15 @@ export class ProductsController {
   @Get(':id')
   findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.productsService.findOne(id);
+  }
+
+  @Public()
+  @Get(':id/related')
+  findRelated(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query() query: RelatedQueryDto,
+  ) {
+    return this.productsService.findRelated(id, query.limit);
   }
 
   @Roles(UserRole.MANAGER, UserRole.ADMIN)

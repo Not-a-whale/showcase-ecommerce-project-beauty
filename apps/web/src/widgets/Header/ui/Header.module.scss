@@ -27,6 +27,13 @@
 }
 
 /* ── compact (scrolled) desktop state ────────────────────── */
+.instant {
+  .top,
+  .bottom {
+    transition: none;
+  }
+}
+
 .compact {
   .top {
     align-items: center;

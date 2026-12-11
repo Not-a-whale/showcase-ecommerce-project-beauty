@@ -102,13 +102,36 @@ export class ProductsService {
   }
 
   async findOne(id: string): Promise<ProductResponseDto> {
-    console.log('>>> findOne START', id);
     const product = await this.findEntity(id);
     return plainToInstance(ProductResponseDto, product);
   }
 
+  async findRelated(id: string, limit = 8): Promise<ProductResponseDto[]> {
+    const current = await this.productRepo.findOne({
+      where: { id, isDeleted: false },
+      select: ['id', 'categoryId'],
+    });
+    if (!current) {
+      throw new NotFoundException('Product not found');
+    }
+
+    const items = await this.productRepo
+      .createQueryBuilder('product')
+      .where('product.isDeleted = :isDeleted', { isDeleted: false })
+      .andWhere('product.categoryId = :categoryId', {
+        categoryId: current.categoryId,
+      })
+      .andWhere('product.id != :id', { id })
+      .orderBy('product.purchaseCount', 'DESC')
+      .addOrderBy('product.id', 'ASC')
+      .take(limit)
+      .getMany();
+
+    return plainToInstance(ProductResponseDto, items);
+  }
+
   async update(id: string, dto: UpdateProductDto): Promise<ProductResponseDto> {
-    const product = await this.findEntity(id);
+    const product = await this.findEntityForMutation(id);
     this.productRepo.merge(product, dto);
     const saved = await this.productRepo.save(product);
     await this.cacheService.invalidate(id);
@@ -116,26 +139,36 @@ export class ProductsService {
   }
 
   async remove(id: string): Promise<void> {
-    const product = await this.findEntity(id);
+    const product = await this.findEntityForMutation(id);
     product.isDeleted = true;
     await this.productRepo.save(product);
     await this.cacheService.invalidate(id);
   }
 
+  // Read path: cached, with category relation for breadcrumbs on the product page.
   private async findEntity(id: string): Promise<Product> {
-    console.log('>>> findEntity START', id);
     const cached = await this.cacheService.get(id);
-    console.log('>>> cached?', cached ? 'HIT' : 'MISS');
     if (cached) return cached;
+    const product = await this.productRepo.findOne({
+      where: { id, isDeleted: false },
+      relations: ['category'],
+    });
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+    await this.cacheService.set(product);
+    return product;
+  }
+
+  // Mutation path: always fresh, no category relation, never touches the cache
+  // so save() never sees a cached plain object with a loaded ManyToOne attached.
+  private async findEntityForMutation(id: string): Promise<Product> {
     const product = await this.productRepo.findOne({
       where: { id, isDeleted: false },
     });
     if (!product) {
       throw new NotFoundException('Product not found');
     }
-    console.log('>>> calling cacheService.set');
-    await this.cacheService.set(product);
-    console.log('>>> set done');
     return product;
   }
 

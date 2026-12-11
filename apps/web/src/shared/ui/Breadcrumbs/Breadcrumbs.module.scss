@@ -7,6 +7,16 @@
   }
 }
 
+.page {
+  margin-block: 40px 56px;
+  padding-inline: 8%;
+
+  @media (max-width: 767px) {
+    margin-block: 24px 32px;
+    padding-inline: 8.5vw;
+  }
+}
+
 .list {
   display: flex;
   flex-wrap: wrap;

@@ -1,4 +1,5 @@
-import { Expose, Transform, type TransformFnParams } from 'class-transformer';
+import { Expose, Transform, Type, type TransformFnParams } from 'class-transformer';
+import { CategoryResponseDto } from './category-response.dto';
 
 const toNumber = ({ value }: TransformFnParams): number | null =>
   value === null || value === undefined ? null : Number(value);
@@ -15,6 +16,7 @@ export class ProductResponseDto {
   @Expose() imageUrl: string | null;
   @Expose() images: string[];
   @Expose() categoryId: string;
+  @Expose() @Type(() => CategoryResponseDto) category?: CategoryResponseDto;
   @Expose() purchaseCount: number;
   @Expose() createdAt: Date;
   @Expose() updatedAt: Date;

@@ -34,7 +34,7 @@ export function CatalogToolbar({
   ];
 
   return (
-    <div className={styles.toolbar}>
+    <div className={styles.toolbar} id="catalog">
       <div className={styles.sorting}>
         <label className={styles.sorter}>
           <span className={styles.sorterText}>sort by:</span>

@@ -68,9 +68,14 @@
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
     transform: scale(1.06);
     box-shadow: 0 0 10px rgb(0 0 0 / 8%);
+  }
+
+  &:disabled {
+    cursor: progress;
+    color: var(--foreground);
   }
 }
 

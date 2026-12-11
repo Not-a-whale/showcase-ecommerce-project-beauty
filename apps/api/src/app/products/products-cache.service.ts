@@ -5,7 +5,7 @@ import { Product } from './entities/product.entity';
 @Injectable()
 export class ProductsCacheService {
   private readonly TTL = 300;
-  private readonly prefix = 'product:';
+  private readonly prefix = 'product:v2:';
 
   constructor(private redisService: RedisService) {}
 

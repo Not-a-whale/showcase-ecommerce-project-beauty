@@ -7,6 +7,7 @@ import { useFlyToCartStore, type Flight } from '../model/fly-to-cart.store';
 import styles from './FlyToCartLayer.module.scss';
 
 const LANDING_SIZE = 22;
+const FLIGHT_DURATION = 1.15;
 
 function FlyingImage({ flight }: { flight: Flight }) {
   const target = useFlyToCartStore((s) => s.target);
@@ -34,10 +35,10 @@ function FlyingImage({ flight }: { flight: Flight }) {
         opacity: [1, 1, 0.2],
       }}
       transition={{
-        duration: 0.75,
-        ease: [0.22, 1, 0.36, 1],
-        y: { duration: 0.75, times: [0, 0.4, 1], ease: ['easeOut', 'easeIn'] },
-        opacity: { duration: 0.75, times: [0, 0.8, 1] },
+        duration: FLIGHT_DURATION,
+        ease: [0.3, 0.8, 0.4, 1],
+        y: { duration: FLIGHT_DURATION, times: [0, 0.42, 1], ease: ['easeOut', 'easeIn'] },
+        opacity: { duration: FLIGHT_DURATION, times: [0, 0.85, 1] },
       }}
       onAnimationComplete={() => land(flight.id)}
     />
