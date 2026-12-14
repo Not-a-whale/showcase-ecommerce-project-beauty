@@ -51,10 +51,25 @@
   --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
 }
 
+/* ── Spacing ───────────────────────────────────────────────────── */
+:root {
+  --page-gutter: 60px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-gutter: 8.5vw;
+  }
+}
+
 /* ── Base ──────────────────────────────────────────────────────── */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scrollbar-gutter: stable;
 }

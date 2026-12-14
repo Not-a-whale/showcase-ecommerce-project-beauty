@@ -1,0 +1,44 @@
+.inpress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 78px 12.5vw 100px;
+  background: var(--surface-muted);
+
+  @media (max-width: 1024px) {
+    padding: 20px;
+  }
+}
+
+.heading {
+  margin: 0 0 25px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+
+  @media (max-width: 1024px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    justify-items: center;
+  }
+}
+
+.logo {
+  block-size: auto;
+
+  [data-theme='dark'] & {
+    filter: invert(1);
+  }
+}

@@ -1,0 +1,41 @@
+.blog {
+  padding-inline: var(--page-gutter);
+  margin-block-end: 74px;
+
+  @media (max-width: 767px) {
+    margin-block-end: 30px;
+  }
+}
+
+.header {
+  margin: 0 0 25px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  gap: 30px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 48px;
+
+  @media (max-width: 767px) {
+    margin-block-start: 20px;
+  }
+}

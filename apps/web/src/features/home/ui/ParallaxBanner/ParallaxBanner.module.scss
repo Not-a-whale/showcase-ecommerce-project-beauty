@@ -1,0 +1,72 @@
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: var(--page-gutter);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  @media (hover: hover) and (min-width: 1025px) {
+    background-attachment: fixed;
+  }
+}
+
+.tall {
+  block-size: 70vh;
+  min-block-size: 420px;
+}
+
+.low {
+  block-size: 40vh;
+
+  @media (max-width: 767px) {
+    block-size: 200px;
+  }
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 500px;
+  max-inline-size: 100%;
+  padding: 32px;
+  background: var(--background);
+  color: var(--foreground);
+  text-align: center;
+  box-shadow: 0 24px 60px -30px rgb(0 0 0 / 35%);
+}
+
+.label {
+  margin: 0 0 8px;
+  font-family: var(--font-accent);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.link {
+  margin-block-start: 17px;
+}

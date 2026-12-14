@@ -1,22 +1,84 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { getProductsServer } from '@/entities/product/api/products.api.server';
+import { HeroSlider } from '@/features/home/ui/HeroSlider';
+import { Highlights } from '@/features/home/ui/Highlights/Highlights';
+import { ProductCarousel } from '@/features/catalog/ui/ProductCarousel';
+import { ProductCarouselSkeleton } from '@/features/catalog/ui/ProductCarouselSkeleton';
+import { ParallaxBanner } from '@/features/home/ui/ParallaxBanner/ParallaxBanner';
+import { GiftCard } from '@/features/gift-card/ui/GiftCard';
+import { Favorites } from '@/features/home/ui/Favorites/Favorites';
+import { BlogPreview } from '@/features/home/ui/BlogPreview/BlogPreview';
+import { Video } from '@/features/home/ui/Video/Video';
+import { InPress } from '@/features/home/ui/InPress/InPress';
+import { Community } from '@/features/home/ui/Community/Community';
+import { Benefits } from '@/features/home/ui/Benefits/Benefits';
+
+export const revalidate = 300;
+
+const DESCRIPTION = 'Clean, modern beauty and skincare — shop our curated collection.';
+
+async function JustDropped() {
+  const { items } = await getProductsServer({ sort: 'newest', limit: 8 });
+  return <ProductCarousel products={items} title="Just dropped" href="/collection?sort=newest" />;
+}
+
+async function SkincareSuperSellers() {
+  const { items } = await getProductsServer({
+    category: 'skin-care',
+    sort: 'popular',
+    limit: 8,
+  });
+  return (
+    <ProductCarousel
+      products={items}
+      title="Skincare super sellers"
+      href="/collection?category=skin-care&sort=popular"
+      autoplay={false}
+    />
+  );
+}
+
+export function generateMetadata(): Metadata {
+  return {
+    title: 'Beauty',
+    description: DESCRIPTION,
+    openGraph: {
+      title: 'Beauty',
+      description: DESCRIPTION,
+      images: ['/images/home/hero-1.jpg'],
+    },
+  };
+}
+
 export default function HomePage() {
   return (
-    <main className="bg-background p-8 text-foreground">
-      <p className="font-accent text-muted">
-        Foundation ready — brand tokens, fonts, theming, TanStack Query.
-      </p>
-
-      <section className="mt-6 rounded-base border border-border bg-surface p-6">
-        <h2 className="font-display text-xl">Soft-pink surface</h2>
-        <p className="mt-2 text-sm text-muted">Card on the brand surface token.</p>
-        <div className="mt-4 flex items-center gap-3">
-          <button className="rounded-base bg-primary px-4 py-2 text-primary-foreground">
-            Add to cart
-          </button>
-          <span className="rounded-full bg-accent px-3 py-1 text-xs text-accent-foreground">
-            New
-          </span>
-        </div>
-      </section>
-    </main>
+    <>
+      <HeroSlider />
+      <Suspense fallback={<ProductCarouselSkeleton title="Just dropped" />}>
+        <JustDropped />
+      </Suspense>
+      <Highlights />
+      <Suspense fallback={<ProductCarouselSkeleton title="Skincare super sellers" />}>
+        <SkincareSuperSellers />
+      </Suspense>
+      <ParallaxBanner
+        variant="tall"
+        image="/images/home/sale.jpg"
+        label="Beauty sale"
+        heading="Up to 30% off selected brands"
+        text="Save even more on our seasonal sale with code SEASON20 + free shipping on all orders over €50"
+        href="/collection?sale=1"
+        cta="Shop sale"
+      />
+      <GiftCard />
+      <Favorites />
+      <BlogPreview />
+      <Video />
+      <InPress />
+      <Community />
+      <Benefits />
+      <ParallaxBanner variant="low" image="/images/home/parallax-low.jpg" />
+    </>
   );
 }
