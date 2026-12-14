@@ -1,0 +1,50 @@
+.hero {
+  max-inline-size: 900px;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+.meta {
+  margin: 0 0 12px;
+  font-family: var(--font-accent);
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0 0 32px;
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  @media (max-width: 767px) {
+    font-size: 22px;
+    line-height: 28px;
+    margin-block-end: 24px;
+  }
+}
+
+.frame {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-muted);
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.image {
+  object-fit: cover;
+}

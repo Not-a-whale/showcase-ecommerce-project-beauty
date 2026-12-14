@@ -1,0 +1,27 @@
+.heading {
+  margin: 0 0 30px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  @media (max-width: 1024px) {
+    margin-block-end: 20px;
+  }
+}
+
+.list {
+  margin-inline: 25vw;
+  margin-block-end: 74px;
+
+  @media (max-width: 992px) {
+    margin-inline: var(--page-gutter);
+  }
+
+  @media (max-width: 767px) {
+    margin-block-end: 20px;
+  }
+}
