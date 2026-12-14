@@ -89,7 +89,7 @@ export default async function ProductPage({
       <ProductDetails product={product} />
       <ProductShare url={`${SITE_URL}/product/${product.id}`} title={product.name} />
       <Suspense fallback={<RelatedProductsSkeleton />}>
-        <RelatedProducts productId={product.id} />
+        <RelatedProducts productId={product.id} categorySlug={product.category?.slug} />
       </Suspense>
     </>
   );

@@ -1,20 +1,24 @@
 import { getRelatedServer } from '@/entities/product/api/products.api.server';
-import { CartProductCard } from '@/features/cart/ui/CartProductCard';
-import styles from './RelatedProducts.module.scss';
+import { ProductCarousel } from '@/features/catalog/ui/ProductCarousel';
 
-export async function RelatedProducts({ productId }: { productId: string }) {
+interface RelatedProductsProps {
+  productId: string;
+  categorySlug?: string;
+}
+
+export async function RelatedProducts({ productId, categorySlug }: RelatedProductsProps) {
   const products = await getRelatedServer(productId);
 
   if (products.length === 0) return null;
 
+  const href = categorySlug ? `/collection?category=${categorySlug}` : '/collection';
+
   return (
-    <section className={styles.section}>
-      <h2 className={styles.title}>You may also like</h2>
-      <div className={styles.grid}>
-        {products.map((product) => (
-          <CartProductCard key={product.id} product={product} />
-        ))}
-      </div>
-    </section>
+    <ProductCarousel
+      products={products}
+      title="You may also like"
+      href={href}
+      autoplay={false}
+    />
   );
 }

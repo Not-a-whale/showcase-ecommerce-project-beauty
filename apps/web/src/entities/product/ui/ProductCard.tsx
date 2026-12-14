@@ -8,12 +8,15 @@ import { formatPrice } from '@/shared/lib/format-price';
 import { DropsSpinner } from '@/shared/ui/icons/DropsSpinner';
 import styles from './ProductCard.module.scss';
 
+const GRID_SIZES = '(max-width: 768px) 50vw, 25vw';
+
 interface ProductCardProps {
   product: Product;
   onAdd?: (product: Product, mediaEl: HTMLElement | null) => void | Promise<void>;
+  sizes?: string;
 }
 
-export function ProductCard({ product, onAdd }: ProductCardProps) {
+export function ProductCard({ product, onAdd, sizes = GRID_SIZES }: ProductCardProps) {
   const mediaRef = useRef<HTMLAnchorElement>(null);
   const [adding, setAdding] = useState(false);
   const href = `/product/${product.id}`;
@@ -32,7 +35,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
                 src={primary}
                 alt={product.name}
                 fill
-                sizes="(max-width: 768px) 50vw, 25vw"
+                sizes={sizes}
                 className={styles.image}
               />
               {hover && (
@@ -40,7 +43,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
                   src={hover}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  sizes={sizes}
                   className={`${styles.image} ${styles.imageHover}`}
                 />
               )}
