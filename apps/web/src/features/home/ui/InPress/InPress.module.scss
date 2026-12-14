@@ -26,6 +26,9 @@
   align-items: center;
   justify-content: space-between;
   inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   @media (max-width: 1024px) {
     display: grid;
@@ -35,7 +38,25 @@
   }
 }
 
+.link {
+  display: inline-flex;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 6px;
+  }
+}
+
 .logo {
+  display: block;
   block-size: auto;
 
   [data-theme='dark'] & {

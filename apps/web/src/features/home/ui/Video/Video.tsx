@@ -13,7 +13,7 @@ export function Video() {
       <div className={styles.content}>
         <h2 className={styles.heading}>Join our YouTube #tribe</h2>
         <a
-          href="https://www.youtube.com"
+          href="https://www.youtube.com/@sephora"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.cta}

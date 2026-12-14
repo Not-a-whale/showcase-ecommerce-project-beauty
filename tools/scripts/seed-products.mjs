@@ -164,6 +164,18 @@ async function download(url, dest) {
   }
 }
 
+const placeholderDigests = new Set();
+
+async function loadPlaceholders() {
+  for (const url of [`${CDN}/600x600/0.jpg`, `${CDN}/bottle/600x600/0.png`, `${CDN}/promo1/600x600/0.jpg`]) {
+    const dest = path.join(PUBLIC_DIR, '_placeholder', path.basename(url));
+    const digest = await download(url, dest);
+    if (digest) placeholderDigests.add(digest);
+  }
+  await rm(path.join(PUBLIC_DIR, '_placeholder'), { recursive: true, force: true });
+  console.log(`• placeholder digests: ${placeholderDigests.size}`);
+}
+
 async function fetchImages(row, slug) {
   const [legacy, bottle, boxBottle, promo1] = row.flags.split('').map((c) => c === '1');
   const candidates = [];
@@ -179,7 +191,7 @@ async function fetchImages(row, slug) {
     const dest = path.join(PUBLIC_DIR, slug, `${files.length + 1}.${ext}`);
     const digest = await download(url, dest);
     if (!digest) continue;
-    if (digests.has(digest)) {
+    if (digests.has(digest) || placeholderDigests.has(digest)) {
       await rm(dest, { force: true });
       continue;
     }
@@ -192,6 +204,7 @@ async function fetchImages(row, slug) {
 async function collect() {
   await rm(PUBLIC_DIR, { recursive: true, force: true });
   await mkdir(PUBLIC_DIR, { recursive: true });
+  await loadPlaceholders();
 
   const products = [];
   const manifest = {};
@@ -306,8 +319,8 @@ async function seed(products) {
     const saleStart = new Date(base - 7 * 86400000);
     const saleEnd = new Date(base + 30 * 86400000);
 
-    for (const [i, p] of products.entries()) {
-      const createdAt = new Date(base - (products.length - i) * 3600000 - hashInt(p.slug, 3600000));
+    for (const p of products) {
+      const createdAt = new Date(base - hashInt(p.slug + 'created', 120 * 86400000));
       await client.query(
         `INSERT INTO products
            (id, name, description, price, stock, "imageUrl", images, "isDeleted", "purchaseCount",
