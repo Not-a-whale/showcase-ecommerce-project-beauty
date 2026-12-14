@@ -8,6 +8,7 @@ import { ProductCardSkeleton } from '@/entities/product/ui/ProductCardSkeleton';
 import { buildSearchUrl } from '@/features/catalog/model/query';
 import { useAddToCart } from '@/features/cart/model/use-add-to-cart';
 import { CrossIcon } from '@/shared/ui/icons/CrossIcon';
+import { useScrollLock } from '@/shared/lib/use-scroll-lock';
 import { SEARCH_MIN_LENGTH, SEARCH_PREVIEW_LIMIT, useProductSearch } from '../model/use-product-search';
 import styles from './SearchOverlay.module.scss';
 
@@ -74,6 +75,7 @@ function SearchResults({ value, onPick }: { value: string; onPick: () => void })
 export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   const router = useRouter();
   const [value, setValue] = useState('');
+  useScrollLock(open);
 
   useEffect(() => {
     if (!open) return;

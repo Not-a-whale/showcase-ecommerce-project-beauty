@@ -1,6 +1,7 @@
 import './global.css';
 import { Roboto, Karla, Playfair_Display } from 'next/font/google';
 import { Providers } from '@/shared/providers/Providers';
+import { AnnouncementBar } from '@/widgets/home/ui/AnnouncementBar/AnnouncementBar';
 import { Header } from '@/widgets/Header/ui/Header';
 import { Footer } from '@/widgets/Footer/ui/Footer';
 import { FlyToCartLayer } from '@/features/cart/ui/FlyToCartLayer';
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body>
         <Providers>
           <div className="flex min-h-screen flex-col">
+            <AnnouncementBar />
             <Header />
             <div className="flex-1">{children}</div>
             <Footer />

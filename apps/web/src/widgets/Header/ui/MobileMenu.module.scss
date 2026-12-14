@@ -1,0 +1,110 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  background: rgb(0 0 0 / 40%);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 80%;
+  max-inline-size: 400px;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: var(--background);
+  box-shadow: 2px 0 10px -2px rgb(0 0 0 / 30%);
+  will-change: transform;
+}
+
+.panelTop {
+  display: flex;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-block-end: 1px solid var(--border);
+}
+
+.panelTopLink {
+  display: block;
+  padding: 28px 16px;
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--foreground);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.listViewport {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.panelList {
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  padding-block: 18px;
+  padding-inline: 16px 24px;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--foreground);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:active {
+    background: var(--surface);
+  }
+}
+
+.panelLinkCurrent {
+  color: var(--muted);
+  border-block-end: 1px solid var(--border);
+}
+
+.chevBack {
+  transform: rotate(180deg);
+  margin-inline-end: auto;
+}
+
+.panelBottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 16px;
+  border-block-start: 1px solid var(--border);
+}
+
+.cross {
+  position: absolute;
+  inset-inline-start: min(calc(80% + 20px), 420px);
+  inset-block-start: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}

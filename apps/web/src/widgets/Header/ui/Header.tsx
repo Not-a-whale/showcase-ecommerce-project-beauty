@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   AuthStatus,
   useAuthStore,
@@ -13,15 +13,17 @@ import { logout } from '@/features/auth/api/auth.api';
 import { AnimatePresence, m } from 'framer-motion';
 import { dropdownMotion } from '@/shared/lib/motion';
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton';
-import { CrossIcon } from '@/shared/ui/icons/CrossIcon';
 import { useCartCount } from '@/entities/cart/model/cart.store';
 import { useFlyToCartStore } from '@/features/cart/model/fly-to-cart.store';
 import { SearchOverlay } from '@/features/search/ui/SearchOverlay';
+import { MobileMenu, type MenuNode } from './MobileMenu';
+import {
+  ANNOUNCEMENT_COMPACT_HEIGHT,
+  ANNOUNCEMENT_SCROLLED_AWAY,
+} from '@/widgets/home/ui/AnnouncementBar/announcement.constants';
 import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 import { PersonIcon } from '@/shared/ui/icons/PersonIcon';
 import styles from './Header.module.scss';
-
-type MenuNode = { label: string; href?: string; children?: MenuNode[] };
 
 const MENU: MenuNode[] = [
   { label: 'Home', href: '/' },
@@ -70,6 +72,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const COMPACT_COLLAPSE_AT = 84;
 const COMPACT_EXPAND_AT = 56;
 const SCROLL_JUMP_PX = 160;
+const HEADER_HIDDEN_PX = 72;
 const headerLayoutSmooth = { layout: 'position' as const, transition: { duration: 0.35, ease: EASE } };
 const headerLayoutInstant = { layout: 'position' as const, transition: { duration: 0 } };
 
@@ -90,14 +93,6 @@ const megaMenu = {
     visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
   },
 };
-
-function Chevron({ className }: { className?: string }) {
-  return (
-    <svg width="8" height="14" viewBox="0 0 8 14" fill="none" className={className} aria-hidden>
-      <path d="M1 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function BurgerIcon() {
   return (
@@ -200,6 +195,7 @@ export function Header() {
   const status = useAuthStore((state) => state.status);
   const clear = useAuthStore((state) => state.clear);
   const router = useRouter();
+  const pathname = usePathname();
 
   const [shopOpen, setShopOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -220,13 +216,24 @@ export function Header() {
     const desktop = window.matchMedia('(min-width: 1025px)');
     let raf = 0;
     let lastY = window.scrollY;
+    const withAnnouncement = Boolean(document.querySelector('[data-announcement]'));
+    const announcementOffset = withAnnouncement ? ANNOUNCEMENT_SCROLLED_AWAY : 0;
+    document.documentElement.style.setProperty(
+      '--header-sticky-offset',
+      `${(withAnnouncement ? ANNOUNCEMENT_COMPACT_HEIGHT : 0) - HEADER_HIDDEN_PX}px`,
+    );
+
     const update = () => {
       raf = 0;
       const y = window.scrollY;
       const jumped = Math.abs(y - lastY) > SCROLL_JUMP_PX;
       lastY = y;
       const prev = compactRef.current;
-      const next = !desktop.matches ? false : prev ? y > COMPACT_EXPAND_AT : y > COMPACT_COLLAPSE_AT;
+      const next = !desktop.matches
+        ? false
+        : prev
+          ? y > COMPACT_EXPAND_AT + announcementOffset
+          : y > COMPACT_COLLAPSE_AT + announcementOffset;
       if (next === prev) return;
       compactRef.current = next;
       if (jumped) setInstant(true);
@@ -243,14 +250,7 @@ export function Header() {
       desktop.removeEventListener('change', update);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen || searchOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen, searchOpen]);
+  }, [pathname]);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -272,12 +272,6 @@ export function Header() {
   const shop = MENU[1];
   const picks = shop.children!.filter((n) => !n.children);
   const groups = shop.children!.filter((n) => n.children);
-
-  const currentNode = menuPath.reduce<MenuNode | null>(
-    (node, idx) => (node ? node.children![idx] : MENU[idx]) ?? null,
-    null,
-  );
-  const currentList = currentNode ? currentNode.children! : MENU;
 
   const guestLinks = (
     <>
@@ -334,7 +328,13 @@ export function Header() {
 
   return (
     <header
-      className={[styles.root, compact && styles.compact, instant && styles.instant].filter(Boolean).join(' ')}
+      className={[
+        styles.root,
+        compact && styles.compact,
+        instant && styles.instant,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-compact={compact || undefined}
       onMouseLeave={() => setShopOpen(false)}
     >
@@ -459,80 +459,22 @@ export function Header() {
         </button>
       </div>
 
-      {menuOpen && (
-        <div className={styles.overlay} onClick={closeMenu}>
-          <div className={styles.panel} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.panelTop}>
-              <button
-                type="button"
-                className={styles.panelTopLink}
-                onClick={() => {
-                  closeMenu();
-                  setSearchOpen(true);
-                }}
-              >
-                Search
-              </button>
-              <Link
-                href={isAuthenticated ? '/profile' : '/login'}
-                className={styles.panelTopLink}
-                onClick={closeMenu}
-              >
-                {isAuthenticated ? 'View account' : 'Login'}
-              </Link>
-            </div>
-
-            <ul className={styles.panelList}>
-              {currentNode && (
-                <>
-                  <li>
-                    <button
-                      type="button"
-                      className={styles.panelLink}
-                      onClick={() => setMenuPath((p) => p.slice(0, -1))}
-                    >
-                      back
-                      <Chevron className={`${styles.chev} ${styles.chevBack}`} />
-                    </button>
-                  </li>
-                  <li>
-                    <Link href={currentNode.href ?? '/'} className={styles.panelLink} onClick={closeMenu}>
-                      {currentNode.label}
-                    </Link>
-                  </li>
-                </>
-              )}
-              {currentList.map((node, idx) => (
-                <li key={node.label}>
-                  {node.children ? (
-                    <button
-                      type="button"
-                      className={styles.panelLink}
-                      onClick={() => setMenuPath((p) => [...p, idx])}
-                    >
-                      {node.label}
-                      <Chevron className={styles.chev} />
-                    </button>
-                  ) : (
-                    <Link href={node.href ?? '/'} className={styles.panelLink} onClick={closeMenu}>
-                      {node.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.panelBottom}>
-              {currency}
-              <ThemeToggle />
-            </div>
-          </div>
-
-          <button type="button" className={styles.cross} aria-label="Close menu" onClick={closeMenu}>
-            <CrossIcon />
-          </button>
-        </div>
-      )}
+      <MobileMenu
+        open={menuOpen}
+        menu={MENU}
+        path={menuPath}
+        onPathChange={setMenuPath}
+        onClose={closeMenu}
+        onSearch={() => setSearchOpen(true)}
+        accountHref={isAuthenticated ? '/profile' : '/login'}
+        accountLabel={isAuthenticated ? 'View account' : 'Login'}
+        footer={
+          <>
+            {currency}
+            <ThemeToggle />
+          </>
+        }
+      />
 
       <SearchOverlay open={searchOpen} onClose={closeSearch} />
     </header>
