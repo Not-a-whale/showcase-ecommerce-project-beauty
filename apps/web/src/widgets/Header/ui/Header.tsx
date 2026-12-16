@@ -13,7 +13,7 @@ import { logout } from '@/features/auth/api/auth.api';
 import { AnimatePresence, m } from 'framer-motion';
 import { dropdownMotion } from '@/shared/lib/motion';
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton';
-import { useCartCount } from '@/entities/cart/model/cart.store';
+import { useCartCount, useCartHydrated } from '@/entities/cart/model/cart.store';
 import { useFlyToCartStore } from '@/features/cart/model/fly-to-cart.store';
 import { SearchOverlay } from '@/features/search/ui/SearchOverlay';
 import { MobileMenu, type MenuNode } from './MobileMenu';
@@ -161,6 +161,7 @@ function AccountMenu({ onLogout }: { onLogout: () => void }) {
 
 function CartButton() {
   const count = useCartCount();
+  const hydrated = useCartHydrated();
   const setTarget = useFlyToCartStore((s) => s.setTarget);
   const ref = useRef<HTMLButtonElement>(null);
 
@@ -173,7 +174,7 @@ function CartButton() {
     <button type="button" className={styles.cart} aria-label="Cart" ref={ref}>
       <Image src="/shopping_cart_icon.svg" alt="" width={22} height={20} />
       <AnimatePresence>
-        {count > 0 && (
+        {hydrated && count > 0 && (
           <m.span
             key={count}
             className={styles.cartNum}

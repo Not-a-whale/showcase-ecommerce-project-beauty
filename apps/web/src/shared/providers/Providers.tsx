@@ -7,6 +7,7 @@ import { type ReactNode } from 'react';
 import { getQueryClient } from '@/shared/api/query-client';
 import { ThemeProvider } from '@/shared/theme/ThemeProvider';
 import { AuthInitializer } from '@/features/auth/ui/AuthInitializer';
+import { CartPersistence } from '@/features/cart/ui/CartPersistence';
 
 const loadMotionFeatures = () => import('@/shared/lib/motion-features').then((mod) => mod.default);
 
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthInitializer />
+      <CartPersistence />
       <LazyMotion features={loadMotionFeatures} strict>
         <MotionConfig reducedMotion="user">
           <ThemeProvider>{children}</ThemeProvider>
