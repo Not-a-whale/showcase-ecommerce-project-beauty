@@ -15,6 +15,7 @@
     "dev:all": "concurrently -k -n api,payment,web -c blue,magenta,green \"nx serve api\" \"nx serve @ecommerce/payment\" \"nx dev @ecommerce/web --port 3100\"",
     "seed:products": "node tools/scripts/seed-products.mjs",
     "test:api": "vitest run --root apps/api",
+    "test:web": "vitest run --root apps/web",
     "test:e2e:api": "vitest run --root apps/api --config vitest.e2e.config.ts"
   },
   "private": true,

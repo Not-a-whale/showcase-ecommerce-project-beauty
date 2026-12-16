@@ -42,12 +42,22 @@ export class ProductsService {
     items: ProductResponseDto[];
     nextCursor: string | null;
   }> {
-    const limit = query.limit ?? 20;
     const sort = query.sort ?? 'newest';
 
     const qb = this.productRepo
       .createQueryBuilder('product')
       .where('product.isDeleted = :isDeleted', { isDeleted: false });
+
+    if (query.ids?.length) {
+      const rows = await qb
+        .andWhere('product.id IN (:...ids)', { ids: query.ids })
+        .orderBy('product.id', 'ASC')
+        .take(query.ids.length)
+        .getMany();
+      return { items: plainToInstance(ProductResponseDto, rows), nextCursor: null };
+    }
+
+    const limit = query.limit ?? 20;
 
     if (query.categoryId) {
       qb.andWhere('product.categoryId = :categoryId', {

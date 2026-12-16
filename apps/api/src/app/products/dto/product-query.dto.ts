@@ -1,4 +1,7 @@
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
   IsBoolean,
   IsIn,
   IsInt,
@@ -12,7 +15,22 @@ import {
 import { Transform, Type } from 'class-transformer';
 import type { ProductsQuery, SortType } from '@ecommerce/shared-types';
 
+export const PRODUCT_IDS_MAX = 50;
+
 export class ProductQueryDto implements ProductsQuery {
+  @IsOptional()
+  @Transform(({ value }) =>
+    String(value)
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean),
+  )
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(PRODUCT_IDS_MAX)
+  @IsUUID('4', { each: true })
+  ids?: string[];
+
   @IsOptional()
   @IsUUID()
   categoryId?: string;

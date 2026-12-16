@@ -31,6 +31,7 @@ export type SortType =
   | 'popular';
 
 export interface ProductsQuery {
+  ids?: string[];
   categoryId?: string;
   category?: string;
   sale?: boolean;

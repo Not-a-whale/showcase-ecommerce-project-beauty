@@ -9,6 +9,7 @@ export function productTag(id: string): string {
 export function buildProductsPath(query: ProductsQuery): string {
   const params = new URLSearchParams();
 
+  if (query.ids?.length) params.set('ids', query.ids.join(','));
   if (query.categoryId) params.set('categoryId', query.categoryId);
   if (query.category) params.set('category', query.category);
   if (query.sale) params.set('sale', '1');
