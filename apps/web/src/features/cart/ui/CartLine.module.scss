@@ -1,0 +1,132 @@
+.line {
+  display: flex;
+  gap: 16px;
+  padding-block: 20px;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: 128px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--surface-muted);
+
+  @media (max-width: 400px) {
+    inline-size: 96px;
+  }
+}
+
+.photoLink {
+  display: block;
+  flex: none;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.photoEmpty {
+  position: absolute;
+  inset: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.name {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.nameMuted {
+  color: var(--muted);
+}
+
+.nameLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.oldPrice {
+  color: var(--muted);
+}
+
+.salePrice {
+  color: var(--foreground);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-block-start: auto;
+  padding-block-start: 14px;
+}
+
+.remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--foreground);
+  cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.3s ease;
+
+  &:hover {
+    background-size: 0% 1px;
+    letter-spacing: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 4px;
+  }
+}
+
+.hint,
+.unavailable {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.unavailable {
+  margin-block-start: 0;
+}

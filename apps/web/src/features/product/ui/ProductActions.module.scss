@@ -5,6 +5,21 @@
   margin-block-start: 8px;
 }
 
+.qtyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.qtyLabel {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
 .label {
   display: inline-flex;
   align-items: center;

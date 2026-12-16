@@ -15,6 +15,7 @@ import { dropdownMotion } from '@/shared/lib/motion';
 import { Skeleton } from '@/shared/ui/Skeleton/Skeleton';
 import { useCartCount, useCartHydrated } from '@/entities/cart/model/cart.store';
 import { useFlyToCartStore } from '@/features/cart/model/fly-to-cart.store';
+import { useCartDrawerStore } from '@/features/cart/model/cart-drawer.store';
 import { SearchOverlay } from '@/features/search/ui/SearchOverlay';
 import { MobileMenu, type MenuNode } from './MobileMenu';
 import {
@@ -163,6 +164,7 @@ function CartButton() {
   const count = useCartCount();
   const hydrated = useCartHydrated();
   const setTarget = useFlyToCartStore((s) => s.setTarget);
+  const openDrawer = useCartDrawerStore((s) => s.openDrawer);
   const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -171,7 +173,14 @@ function CartButton() {
   }, [setTarget]);
 
   return (
-    <button type="button" className={styles.cart} aria-label="Cart" ref={ref}>
+    <button
+      type="button"
+      className={styles.cart}
+      aria-label={hydrated && count > 0 ? `Cart, ${count} items` : 'Cart'}
+      aria-haspopup="dialog"
+      ref={ref}
+      onClick={openDrawer}
+    >
       <Image src="/shopping_cart_icon.svg" alt="" width={22} height={20} />
       <AnimatePresence>
         {hydrated && count > 0 && (

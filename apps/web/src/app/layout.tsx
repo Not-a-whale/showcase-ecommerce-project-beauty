@@ -5,6 +5,7 @@ import { AnnouncementBar } from '@/widgets/home/ui/AnnouncementBar/AnnouncementB
 import { Header } from '@/widgets/Header/ui/Header';
 import { Footer } from '@/widgets/Footer/ui/Footer';
 import { FlyToCartLayer } from '@/features/cart/ui/FlyToCartLayer';
+import { CartDrawer } from '@/features/cart/ui/CartDrawer';
 
 const roboto = Roboto({
   subsets: ['latin'],
@@ -54,6 +55,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <CartDrawer />
           <FlyToCartLayer />
         </Providers>
       </body>

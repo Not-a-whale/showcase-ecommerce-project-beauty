@@ -1,0 +1,48 @@
+.stepper {
+  display: inline-flex;
+  align-items: stretch;
+  block-size: 38px;
+  border: 1px solid var(--foreground);
+}
+
+.step {
+  inline-size: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--surface);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: -2px;
+  }
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  overflow: hidden;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.number {
+  display: block;
+}
