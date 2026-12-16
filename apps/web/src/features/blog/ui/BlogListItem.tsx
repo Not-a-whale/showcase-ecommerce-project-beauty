@@ -26,7 +26,9 @@ export function BlogListItem({ post, priority = false }: { post: BlogPost; prior
             {post.title}
           </Link>
         </h2>
-        <h4 className={styles.date}>{formatDate(post.date)}</h4>
+        <time className={styles.date} dateTime={post.date}>
+          {formatDate(post.date)}
+        </time>
         <p className={styles.excerpt}>{post.excerpt}</p>
         <TextLink href={href} className={styles.more}>
           Read more

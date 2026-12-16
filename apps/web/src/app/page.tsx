@@ -13,6 +13,7 @@ import { Video } from '@/features/home/ui/Video/Video';
 import { InPress } from '@/features/home/ui/InPress/InPress';
 import { Community } from '@/features/home/ui/Community/Community';
 import { Benefits } from '@/features/home/ui/Benefits/Benefits';
+import { NewsletterForm } from '@/features/newsletter/ui/NewsletterForm';
 
 export const revalidate = 300;
 
@@ -54,6 +55,7 @@ export function generateMetadata(): Metadata {
 export default function HomePage() {
   return (
     <>
+      <h1 className="visually-hidden">Beauty Club — skincare, make-up, fragrance and body care</h1>
       <HeroSlider />
       <Suspense fallback={<ProductCarouselSkeleton title="Just dropped" />}>
         <JustDropped />
@@ -78,7 +80,15 @@ export default function HomePage() {
       <InPress />
       <Community />
       <Benefits />
-      <ParallaxBanner variant="low" image="/images/home/parallax-low.jpg" />
+      <ParallaxBanner
+        variant="low"
+        image="/images/home/parallax-low.jpg"
+        label="Newsletter"
+        heading="Join the Beauty Club"
+        text="VIP offers, new drops and skincare tips, straight to your inbox. No spam, unsubscribe any time."
+      >
+        <NewsletterForm variant="banner" />
+      </ParallaxBanner>
     </>
   );
 }

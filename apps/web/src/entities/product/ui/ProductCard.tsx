@@ -80,7 +80,7 @@ export function ProductCard({ product, onAdd, sizes = GRID_SIZES }: ProductCardP
       </div>
 
       <Link href={href} className={styles.titleLink}>
-        <h4 className={styles.name}>{product.name}</h4>
+        <h3 className={styles.name}>{product.name}</h3>
       </Link>
 
       <div className={styles.price}>

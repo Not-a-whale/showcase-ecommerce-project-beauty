@@ -13,6 +13,7 @@
   --primary-foreground: #ffffff;
   --accent: #f7bcc7;
   --accent-foreground: #272727;
+  --error: #b3261e;
   --radius: 0;
   --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   --font-accent: var(--font-karla), ui-sans-serif, sans-serif;
@@ -31,6 +32,7 @@
   --primary-foreground: #181416;
   --accent: #ea9bb0;
   --accent-foreground: #181416;
+  --error: #f2b8b5;
 }
 
 /* ── Map tokens → Tailwind utilities (inline = runtime-swappable) ── */
@@ -45,6 +47,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-error: var(--error);
   --radius-base: var(--radius);
   --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   --font-accent: var(--font-karla), ui-sans-serif, sans-serif;
@@ -72,4 +75,16 @@ body {
 
 html {
   scrollbar-gutter: stable;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

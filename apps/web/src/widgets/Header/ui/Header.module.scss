@@ -14,6 +14,11 @@
     position: sticky;
     inset-block-start: var(--header-sticky-offset, -72px);
   }
+
+  @media (max-width: 767px) {
+    position: sticky;
+    inset-block-start: 0;
+  }
 }
 
 /* ── top row ─────────────────────────────────────────────── */
@@ -418,7 +423,7 @@
 
 .loggingMobile,
 .flagMobile,
-.searchRow {
+.searchMobile {
   display: none;
 }
 
@@ -475,11 +480,55 @@
     align-items: center;
   }
 
-  .searchRow {
+  .searchMobile {
     display: flex;
-    justify-content: flex-end;
-    padding-block: 0 15px;
-    padding-inline: 8.5%;
+    align-items: center;
+    margin-inline-end: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    img {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+  }
+
+  .logo {
+    inline-size: 112px;
+    block-size: 27px;
+
+    img {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  .trigger {
+    inline-size: 24px;
+    block-size: 24px;
+
+    svg {
+      inline-size: 24px;
+      block-size: 18px;
+    }
+  }
+
+  .cart img {
+    inline-size: 19px;
+    block-size: 17px;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo {
+    inline-size: 96px;
+    block-size: 23px;
+  }
+
+  .searchMobile {
+    margin-inline-end: 14px;
   }
 }
 

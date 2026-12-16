@@ -64,12 +64,17 @@
   padding-inline: var(--page-gutter);
 
   @media (max-width: 767px) {
+    grid-template-columns: 1fr auto;
     margin-block-start: 16px;
   }
 }
 
 .rowSpacer {
   display: block;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 }
 
 .link {
@@ -90,6 +95,10 @@
   display: flex;
   justify-self: end;
   gap: 22px;
+
+  @media (max-width: 767px) {
+    gap: 12px;
+  }
 }
 
 .arrow {

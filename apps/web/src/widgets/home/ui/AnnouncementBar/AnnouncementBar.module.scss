@@ -10,6 +10,10 @@ $duration: 0.35s;
   block-size: $height;
   background: var(--accent);
   overflow: hidden;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 }
 
 .wrapper {
@@ -50,6 +54,11 @@ $duration: 0.35s;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: font-size $duration $ease, line-height $duration $ease;
+
+  @media (max-width: 480px) {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
 }
 
 .compact {

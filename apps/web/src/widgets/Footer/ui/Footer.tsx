@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { NewsletterForm } from '@/features/newsletter/ui/NewsletterForm';
 
 const footerHeading =
   'mb-[11px] font-sans text-[20px] font-normal uppercase leading-[25px] tracking-[0.5px] text-foreground';
@@ -14,9 +15,9 @@ const SOCIALS = [
 ];
 
 const INFO_LINKS = [
-  { href: '/', label: 'About us' },
+  { href: '/about', label: 'About us' },
   { href: '/', label: 'Our approach' },
-  { href: '/', label: 'Contact' },
+  { href: '/contact', label: 'Contact' },
   { href: '/', label: 'FAQs' },
 ];
 
@@ -80,19 +81,9 @@ export function Footer() {
             <p className="mb-6 max-w-[220px] font-sans text-foreground">
               Sign up to our emails for VIP offers and new product news
             </p>
-            <form className="mt-[11px] flex max-w-full">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="h-[42px] min-w-0 flex-1 border border-border bg-background px-4 font-sans text-foreground outline-none placeholder:text-muted"
-              />
-              <button
-                type="submit"
-                className="ml-[10px] h-[42px] w-[52px] bg-primary font-accent text-[14px] uppercase tracking-[1px] text-primary-foreground"
-              >
-                Ok
-              </button>
-            </form>
+            <div className="max-w-[320px]">
+              <NewsletterForm />
+            </div>
 
             <ul className="mt-[38.5px] flex flex-wrap items-center gap-y-2">
               {PAYMENT_ICONS.map((icon) => (

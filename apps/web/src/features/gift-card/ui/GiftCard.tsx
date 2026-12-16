@@ -45,7 +45,7 @@ export function GiftCard() {
       </div>
 
       <div className={styles.right}>
-        <h4 className={styles.label}>Gift cards</h4>
+        <p className={styles.label}>Gift cards</p>
         <h2 id="gift-card-heading" className={styles.heading}>
           Beauty club gift card
         </h2>

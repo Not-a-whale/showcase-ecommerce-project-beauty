@@ -216,12 +216,17 @@ export function Header() {
     const desktop = window.matchMedia('(min-width: 1025px)');
     let raf = 0;
     let lastY = window.scrollY;
-    const withAnnouncement = Boolean(document.querySelector('[data-announcement]'));
-    const announcementOffset = withAnnouncement ? ANNOUNCEMENT_SCROLLED_AWAY : 0;
-    document.documentElement.style.setProperty(
-      '--header-sticky-offset',
-      `${(withAnnouncement ? ANNOUNCEMENT_COMPACT_HEIGHT : 0) - HEADER_HIDDEN_PX}px`,
-    );
+    const mobile = window.matchMedia('(max-width: 767px)');
+    let announcementOffset = 0;
+    const applyAnnouncement = () => {
+      const bar = document.querySelector('[data-announcement]');
+      const withAnnouncement = Boolean(bar) && !mobile.matches;
+      announcementOffset = withAnnouncement ? ANNOUNCEMENT_SCROLLED_AWAY : 0;
+      const offset = mobile.matches ? 0 : (withAnnouncement ? ANNOUNCEMENT_COMPACT_HEIGHT : 0) - HEADER_HIDDEN_PX;
+      document.documentElement.style.setProperty('--header-sticky-offset', `${offset}px`);
+    };
+    applyAnnouncement();
+    mobile.addEventListener('change', applyAnnouncement);
 
     const update = () => {
       raf = 0;
@@ -248,6 +253,7 @@ export function Header() {
     return () => {
       window.removeEventListener('scroll', onScroll);
       desktop.removeEventListener('change', update);
+      mobile.removeEventListener('change', applyAnnouncement);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [pathname]);
@@ -394,6 +400,14 @@ export function Header() {
           </m.div>
           <div className={styles.group}>
             <div className={styles.logging}>{logging}</div>
+            <button
+              type="button"
+              className={styles.searchMobile}
+              aria-label="Search"
+              onClick={() => setSearchOpen(true)}
+            >
+              <Image src="/search_icon.svg" alt="" width={21} height={21} />
+            </button>
             <CartButton />
           </div>
         </m.div>
@@ -452,12 +466,6 @@ export function Header() {
           </m.div>
         )}
       </AnimatePresence>
-
-      <div className={styles.searchRow}>
-        <button type="button" className={styles.search} aria-label="Search" onClick={() => setSearchOpen(true)}>
-          <Image src="/search_icon.svg" alt="" width={21} height={21} />
-        </button>
-      </div>
 
       <MobileMenu
         open={menuOpen}

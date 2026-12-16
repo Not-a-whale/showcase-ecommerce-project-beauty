@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, m } from 'framer-motion';
 import { ProductCard } from '@/entities/product/ui/ProductCard';
@@ -75,7 +76,10 @@ function SearchResults({ value, onPick }: { value: string; onPick: () => void })
 export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   const router = useRouter();
   const [value, setValue] = useState('');
+  const [mounted, setMounted] = useState(false);
   useScrollLock(open);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -95,7 +99,9 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
     onClose();
   };
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <m.div className={styles.screen} role="dialog" aria-modal="true" aria-label="Search" {...screenMotion}>
@@ -118,6 +124,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
           <SearchResults value={value} onPick={onClose} />
         </m.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

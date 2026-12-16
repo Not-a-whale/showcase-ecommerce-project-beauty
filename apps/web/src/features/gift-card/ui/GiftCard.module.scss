@@ -69,6 +69,14 @@
   font-family: var(--font-accent);
   font-size: 13px;
   letter-spacing: 0.5px;
+
+  @media (max-width: 480px) {
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    inline-size: 44px;
+    block-size: 44px;
+    font-size: 11px;
+  }
 }
 
 .bannerText {
@@ -77,12 +85,13 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  padding-inline: 48px;
 }
 
 .brand {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(26px, 6vw, 36px);
+  font-size: clamp(20px, 6vw, 36px);
   line-height: 1.33;
   font-weight: 400;
   letter-spacing: 1px;
@@ -105,11 +114,17 @@
   justify-content: center;
   gap: 30px;
   margin-block-start: 32px;
+
+  @media (max-width: 400px) {
+    gap: 12px;
+  }
 }
 
 .preview {
   inline-size: 97px;
   block-size: 97px;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,6 +155,7 @@
   justify-content: center;
   gap: 2px;
   inline-size: 76px;
+  max-inline-size: 100%;
   block-size: 40px;
   box-shadow: 0 6px 12px -8px rgb(0 0 0 / 40%);
 }
@@ -147,6 +163,11 @@
 .miniBrand {
   font-family: var(--font-display);
   font-size: 9px;
+  white-space: nowrap;
+
+  @media (max-width: 400px) {
+    font-size: 8px;
+  }
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }

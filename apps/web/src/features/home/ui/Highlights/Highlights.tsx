@@ -56,7 +56,7 @@ export function Highlights() {
           key={item.id}
           href={item.href}
           className={`${styles.block} ${SPAN_CLASS[item.id]}`}
-          aria-label={`${item.heading} — shop now`}
+          aria-label={`${item.heading}. Shop now`}
         >
           <Image
             src={item.image}

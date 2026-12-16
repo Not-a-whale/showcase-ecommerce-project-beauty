@@ -1,3 +1,29 @@
+.hero {
+  padding-inline: var(--page-gutter);
+  margin-block-end: 48px;
+
+  @media (max-width: 767px) {
+    margin-block-end: 32px;
+  }
+}
+
+.frame {
+  position: relative;
+  max-inline-size: 1100px;
+  margin-inline: auto;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: var(--surface-muted);
+
+  @media (max-width: 767px) {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.image {
+  object-fit: cover;
+}
+
 .prose {
   max-inline-size: 720px;
   margin-inline: auto;
@@ -5,7 +31,7 @@
   padding-inline: var(--page-gutter);
 
   @media (max-width: 767px) {
-    margin-block-end: 30px;
+    margin-block-end: 40px;
   }
 }
 
@@ -33,14 +59,14 @@
   margin: 0 0 16px;
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 24px;
+  line-height: 26px;
+
+  &:last-child {
+    margin-block-end: 0;
+  }
 
   @media (max-width: 767px) {
     font-size: 14px;
-    line-height: 20px;
+    line-height: 22px;
   }
-}
-
-.cta {
-  margin-block-start: 8px;
 }

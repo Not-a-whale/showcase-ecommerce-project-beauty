@@ -25,7 +25,9 @@ export function BlogCard({ post, priority = false }: { post: BlogPost; priority?
           {post.title}
         </Link>
       </h3>
-      <h4 className={styles.date}>{formatDate(post.date)}</h4>
+      <time className={styles.date} dateTime={post.date}>
+        {formatDate(post.date)}
+      </time>
       <TextLink href={href} className={styles.more}>
         Continue reading
       </TextLink>

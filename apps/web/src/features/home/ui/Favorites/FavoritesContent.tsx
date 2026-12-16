@@ -32,9 +32,9 @@ export function FavoritesContent({ label, heading, text, href, cta, image, alt }
       viewport={{ once: true, amount: 0.35 }}
     >
       <m.div className={styles.column} variants={textContainer}>
-        <m.h4 className={styles.label} variants={textItem}>
+        <m.p className={styles.label} variants={textItem}>
           {label}
-        </m.h4>
+        </m.p>
         <m.h2 className={styles.heading} variants={textItem}>
           {heading}
         </m.h2>

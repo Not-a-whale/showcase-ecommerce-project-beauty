@@ -18,7 +18,7 @@ export function Community() {
         />
       </div>
       <div className={styles.block}>
-        <h4 className={styles.label}>Beauty club</h4>
+        <p className={styles.label}>Beauty club</p>
         <h2 className={styles.heading}>Follow our #beautycommunity</h2>
         <p className={styles.text}>
           Follow us on Instagram for daily news, motivation and inspiration in the big world of

@@ -11,9 +11,13 @@ import { AdminModule } from './admin/admin.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { JwtAuthGuard } from './common/guards';
 import { dataSourceOptions } from '../data-source';
 import { ScheduleModule } from '@nestjs/schedule';
+import { MailerModule } from './mailer/mailer.module';
+import { ContactsModule } from './contacts/contacts.module';
+import { NewsletterModule } from './newsletter/newsletter.module';
 
 @Module({
   imports: [
@@ -21,6 +25,8 @@ import { ScheduleModule } from '@nestjs/schedule';
       isGlobal: true,
     }),
     ScheduleModule.forRoot(),
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
+    MailerModule,
     RedisModule,
     AuthModule,
     ProductsModule,
@@ -28,9 +34,14 @@ import { ScheduleModule } from '@nestjs/schedule';
     WishlistModule,
     NotificationsModule,
     AdminModule,
+    ContactsModule,
+    NewsletterModule,
     TypeOrmModule.forRoot(dataSourceOptions),
   ],
   controllers: [AppController],
-  providers: [AppService, { provide: APP_GUARD, useClass: JwtAuthGuard }],
+  providers: [
+    AppService,
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+  ],
 })
 export class AppModule {}

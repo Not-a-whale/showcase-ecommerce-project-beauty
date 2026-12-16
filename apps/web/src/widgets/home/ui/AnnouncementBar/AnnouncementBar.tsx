@@ -48,7 +48,7 @@ export function AnnouncementBar() {
         <div className={styles.iconBox}>
           <Image src="/images/home/announcement-icon.png" alt="" fill className={styles.icon} />
         </div>
-        <h5 className={styles.text}>50% OFF all skincare this weekend — Enter code SKNWKND</h5>
+        <p className={styles.text}>50% OFF all skincare this weekend — Enter code SKNWKND</p>
       </div>
     </div>
   );

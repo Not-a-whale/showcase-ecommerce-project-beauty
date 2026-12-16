@@ -51,7 +51,7 @@ export default function RootLayout({
           <div className="flex min-h-screen flex-col">
             <AnnouncementBar />
             <Header />
-            <div className="flex-1">{children}</div>
+            <main className="flex-1">{children}</main>
             <Footer />
           </div>
           <FlyToCartLayer />

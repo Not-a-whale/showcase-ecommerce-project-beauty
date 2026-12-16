@@ -2,11 +2,13 @@
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { LazyMotion, MotionConfig, domMax } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import { type ReactNode } from 'react';
 import { getQueryClient } from '@/shared/api/query-client';
 import { ThemeProvider } from '@/shared/theme/ThemeProvider';
 import { AuthInitializer } from '@/features/auth/ui/AuthInitializer';
+
+const loadMotionFeatures = () => import('@/shared/lib/motion-features').then((mod) => mod.default);
 
 export function Providers({ children }: { children: ReactNode }) {
   const queryClient = getQueryClient();
@@ -14,7 +16,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthInitializer />
-      <LazyMotion features={domMax} strict>
+      <LazyMotion features={loadMotionFeatures} strict>
         <MotionConfig reducedMotion="user">
           <ThemeProvider>{children}</ThemeProvider>
         </MotionConfig>

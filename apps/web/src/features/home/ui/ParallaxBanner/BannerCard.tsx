@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { m } from 'framer-motion';
 import { revealVariants } from '@/shared/lib/motion';
 import { TextLink } from '@/shared/ui/TextLink/TextLink';
@@ -11,23 +12,24 @@ interface BannerCardProps {
   text?: string;
   href?: string;
   cta?: string;
+  children?: ReactNode;
 }
 
 const { container: card, item: line } = revealVariants({ axis: 'y', distance: 28 });
 
-export function BannerCard({ label, heading, text, href, cta }: BannerCardProps) {
+export function BannerCard({ label, heading, text, href, cta, children }: BannerCardProps) {
   return (
     <m.div
-      className={styles.textBlock}
+      className={[styles.textBlock, children && styles.withSlot].filter(Boolean).join(' ')}
       variants={card}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
     >
       {label && (
-        <m.h4 className={styles.label} variants={line}>
+        <m.p className={styles.label} variants={line}>
           {label}
-        </m.h4>
+        </m.p>
       )}
       <m.h2 className={styles.heading} variants={line}>
         {heading}
@@ -42,6 +44,11 @@ export function BannerCard({ label, heading, text, href, cta }: BannerCardProps)
           <TextLink href={href} className={styles.link}>
             {cta}
           </TextLink>
+        </m.div>
+      )}
+      {children && (
+        <m.div className={styles.slot} variants={line}>
+          {children}
         </m.div>
       )}
     </m.div>

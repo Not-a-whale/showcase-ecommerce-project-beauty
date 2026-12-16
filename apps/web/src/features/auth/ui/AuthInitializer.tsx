@@ -10,6 +10,11 @@ export function AuthInitializer() {
     if (didRun.current) return;
     didRun.current = true;
 
+    if (document.documentElement.getAttribute('data-auth') !== '1') {
+      useAuthStore.getState().clear();
+      return;
+    }
+
     refresh()
       .then((res) => useAuthStore.getState().setAuth(res.user, res.accessToken))
       .catch(() => useAuthStore.getState().clear());

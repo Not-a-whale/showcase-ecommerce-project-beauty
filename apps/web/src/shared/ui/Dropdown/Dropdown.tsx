@@ -62,7 +62,7 @@ export function Dropdown<T extends string>({
       <button
         type="button"
         className={styles.trigger}
-        aria-label={ariaLabel}
+        aria-label={`${ariaLabel}: ${current.label}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}

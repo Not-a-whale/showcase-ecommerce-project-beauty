@@ -9,6 +9,8 @@ import { PromoCode } from './app/orders/entities/promo-code.entity';
 import { GiftCard } from './app/orders/entities/gift-card.entity';
 import { Notification } from './app/notifications/entities/notification.entity';
 import { Wishlist } from './app/wishlist/entities/wishlist.entity';
+import { ContactMessage } from './app/contacts/entities/contact-message.entity';
+import { NewsletterSubscriber } from './app/newsletter/entities/newsletter-subscriber.entity';
 
 export const dataSourceOptions: DataSourceOptions = {
   type: 'postgres',
@@ -27,6 +29,8 @@ export const dataSourceOptions: DataSourceOptions = {
     GiftCard,
     Notification,
     Wishlist,
+    ContactMessage,
+    NewsletterSubscriber,
   ],
   migrations: [join(__dirname, 'migrations', '*.{ts,js}')],
   synchronize: false, // schema is managed exclusively via migrations — run: npm run migration:run

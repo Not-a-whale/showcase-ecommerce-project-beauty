@@ -47,6 +47,7 @@ const SLIDES: Slide[] = [
 ];
 
 const AUTOPLAY_MS = 6000;
+const FIRST_ADVANCE_MS = 9000;
 const SWIPE_VELOCITY = 300;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -76,7 +77,27 @@ export function HeroSlider() {
   const [tabHidden, setTabHidden] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  const [armed, setArmed] = useState(false);
+
   const paused = dragging || keyboardFocus || tabHidden || Boolean(prefersReducedMotion);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  useEffect(() => {
+    let id = 0;
+    const arm = () => {
+      id = window.setTimeout(() => {
+        setArmed(true);
+        if (!pausedRef.current) setIndex((current) => (current + 1) % SLIDES.length);
+      }, FIRST_ADVANCE_MS);
+    };
+    if (document.readyState === 'complete') arm();
+    else window.addEventListener('load', arm, { once: true });
+    return () => {
+      window.removeEventListener('load', arm);
+      clearTimeout(id);
+    };
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -94,12 +115,12 @@ export function HeroSlider() {
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !armed) return;
     const id = setInterval(() => {
       setIndex((current) => (current + 1) % SLIDES.length);
     }, AUTOPLAY_MS);
     return () => clearInterval(id);
-  }, [paused, index]);
+  }, [paused, armed, index]);
 
   const handleDragEnd = useCallback(
     (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -170,16 +191,16 @@ export function HeroSlider() {
               initial="hidden"
               animate={slide.id === index ? 'visible' : 'hidden'}
             >
-              <m.h4 className={styles.label} variants={fadeUp}>
+              <m.p className={styles.label} variants={fadeUp}>
                 {slide.label}
-              </m.h4>
+              </m.p>
               <m.h2 className={styles.heading} variants={fadeUp}>
                 {slide.heading}
               </m.h2>
               <m.p className={styles.copy} variants={fadeUp}>
                 {slide.copy}
               </m.p>
-              <m.div variants={fadeUp}>
+              <m.div className={styles.linkWrap} variants={fadeUp}>
                 <Link href={slide.href} className={styles.link}>
                   Shop now
                 </Link>

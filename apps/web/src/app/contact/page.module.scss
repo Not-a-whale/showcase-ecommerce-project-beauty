@@ -1,0 +1,51 @@
+.contact {
+  position: relative;
+  max-inline-size: 720px;
+  margin-inline: auto;
+  margin-block-end: 96px;
+  padding-inline: var(--page-gutter);
+
+  @media (max-width: 767px) {
+    margin-block-end: 56px;
+  }
+}
+
+.intro {
+  margin-block-end: 40px;
+
+  @media (max-width: 767px) {
+    margin-block-end: 28px;
+  }
+}
+
+.label {
+  margin: 0 0 8px;
+  font-family: var(--font-accent);
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
